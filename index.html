@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Groomify - Luxury Pet Grooming Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: #1a1a1a;
+      line-height: 1.6;
+      background-color: #ffffff;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 18px;
+      color: #3d4a3d;
+      text-decoration: none;
+    }
+
+    .logo svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #666;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #3d4a3d;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: #3d4a3d;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: #2d3a2d;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid #3d4a3d;
+      color: #3d4a3d;
+    }
+
+    .btn-outline:hover {
+      background-color: #3d4a3d;
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 140px 0 80px;
+      background-color: #f8f8f6;
+    }
+
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: #1a1a1a;
+    }
+
+    .hero-content h1 em {
+      font-style: italic;
+    }
+
+    .hero-content p {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 32px;
+      max-width: 400px;
+    }
+
+    .hero-image {
+      position: relative;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 200px 200px 20px 20px;
+      object-fit: cover;
+    }
+
+    .play-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .avatars {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .avatar-group {
+      display: flex;
+    }
+
+    .avatar-group img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      margin-left: -12px;
+      object-fit: cover;
+    }
+
+    .avatar-group img:first-child {
+      margin-left: 0;
+    }
+
+    .avatars span {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* About Section */
+    .about {
+      padding: 80px 0;
+    }
+
+    .about .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: #3d4a3d;
+      border-radius: 50%;
+    }
+
+    .about-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .about-content p {
+      color: #666;
+      font-size: 14px;
+      max-width: 400px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .stat h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 400;
+      color: #3d4a3d;
+    }
+
+    .stat p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* Testimonial Section */
+    .testimonial-section {
+      padding: 60px 0;
+      background-color: #f8f8f6;
+    }
+
+    .testimonial-section .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .testimonial-image img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+      object-fit: cover;
+    }
+
+    .testimonial-content {
+      text-align: center;
+    }
+
+    .testimonial-content blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      color: #1a1a1a;
+    }
+
+    .stars {
+      color: #3d4a3d;
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-author h4 {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .testimonial-author p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* Packages Section */
+    .packages {
+      padding: 80px 0;
+    }
+
+    .packages-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .packages-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .packages-header h2 em {
+      font-style: italic;
+    }
+
+    .packages-header p {
+      color: #666;
+      font-size: 14px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .package-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .package-tab {
+      padding: 12px 24px;
+      border: 1px solid #e5e5e5;
+      border-radius: 50px;
+      background: transparent;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .package-tab.active {
+      background: #3d4a3d;
+      color: #fff;
+      border-color: #3d4a3d;
+    }
+
+    .package-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      background: #f8f8f6;
+      border-radius: 20px;
+      padding: 40px;
+      align-items: center;
+    }
+
+    .package-card img {
+      width: 100%;
+      border-radius: 16px;
+      object-fit: cover;
+    }
+
+    .package-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    .package-features {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .package-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .package-features li svg {
+      width: 20px;
+      height: 20px;
+      color: #3d4a3d;
+    }
+
+    /* Services Section */
+    .services {
+      padding: 80px 0;
+      background: #f8f8f6;
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .services-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .services-header p {
+      color: #666;
+      font-size: 14px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .service-card {
+      text-align: center;
+      padding: 24px;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-icon svg {
+      width: 32px;
+      height: 32px;
+      color: #3d4a3d;
+    }
+
+    .service-card h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .service-card h4 span {
+      font-weight: 400;
+      color: #3d4a3d;
+      font-size: 14px;
+    }
+
+    .service-card p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .services .btn {
+      display: block;
+      width: fit-content;
+      margin: 0 auto;
+    }
+
+    /* Gallery Section */
+    .gallery {
+      padding: 80px 0;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .gallery-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .gallery-header h2 em {
+      font-style: italic;
+    }
+
+    .gallery-header p {
+      color: #666;
+      font-size: 14px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    /* Reviews Section */
+    .reviews {
+      padding: 80px 0;
+      background: #f8f8f6;
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .reviews-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .reviews-header h2 em {
+      font-style: italic;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .review-card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 16px;
+    }
+
+    .review-card p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-author img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .review-author h5 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .review-author span {
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* Footer */
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer nav {
+      gap: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: #666;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #3d4a3d;
+    }
+
+    .copyright {
+      font-size: 12px;
+      color: #999;
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+      .hero .container,
+      .about .container,
+      .testimonial-section .container,
+      .package-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content h1 {
+        font-size: 42px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+
+      footer .container {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-content h1 {
+        font-size: 32px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .package-tabs {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <a href="#" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+          <line x1="9" y1="9" x2="9.01" y2="9"/>
+          <line x1="15" y1="9" x2="15.01" y2="9"/>
+        </svg>
+        Groomify
+      </a>
+      <nav>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Gallery</a>
+        <a href="#">FAQs</a>
+        <a href="#" class="btn btn-primary">Book Appointment</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Treat your pet<br>to a luxurious<br><em>grooming</em><br><em>experience</em></h1>
+        <p>Luxury pet grooming tailored to pamper your furry companion with care, style, and comfort.</p>
+        <a href="#" class="btn btn-primary">Book Appointment</a>
+        <div class="avatars">
+          <div class="avatar-group">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Customer">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Customer">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" alt="Customer">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Customer">
+          </div>
+          <span>1000+ Happy Pets</span>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1616567214738-6269e9b5b842?w=600&h=700&fit=crop" alt="White Poodle">
+        <div class="play-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="section-label">About Us</div>
+        <h2>Groomify pet<br>grooming salon</h2>
+        <p>For over 12 years, we've been dedicated to making pets look fabulous and feel loved. Because to us, your pet isn't just a client — they're family.</p>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <h3>12+</h3>
+          <p>Years experience</p>
+        </div>
+        <div class="stat">
+          <h3>456+</h3>
+          <p>Pampered pets</p>
+        </div>
+        <div class="stat">
+          <h3>100%</h3>
+          <p>Positive reviews</p>
+        </div>
+        <div class="stat">
+          <h3>1899L+</h3>
+          <p>Of shampoo used</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial Section -->
+  <section class="testimonial-section">
+    <div class="container">
+      <div class="testimonial-image">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=500&h=400&fit=crop" alt="Happy Dog">
+      </div>
+      <div class="testimonial-content">
+        <div class="section-label">Owner Testimonial</div>
+        <blockquote>"Jackie used to hate grooming, but ever since we found your salon, she can't wait for her spa day! The team is so patient and loving - they've completely changed her experience. Now she struts out like a little diva every time!"</blockquote>
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-author">
+          <h4>Naila Porter</h4>
+          <p>Jackie's Owner</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages Section -->
+  <section class="packages">
+    <div class="container">
+      <div class="packages-header">
+        <div class="section-label">Packages</div>
+        <h2>Tailored packages<br>for <em>every pet</em></h2>
+        <p>Whether your pet needs a quick refresh or a full spa day, we've got the perfect package to suit their needs.</p>
+      </div>
+      <div class="package-tabs">
+        <button class="package-tab active">The Essential Elegance</button>
+        <button class="package-tab">The Signature Spa Day</button>
+        <button class="package-tab">The Royal Retreat</button>
+      </div>
+      <div class="package-card">
+        <img src="https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?w=500&h=400&fit=crop" alt="Poodle grooming">
+        <div class="package-info">
+          <h3>The Essential Elegance</h3>
+          <ul class="package-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Gentle bath with premium shampoo
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Nail trimming & filing
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Ear cleaning
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Fur drying and brushing
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Puff clip & face trim curl
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Complimentary treats in three color
+            </li>
+          </ul>
+          <a href="#" class="btn btn-primary">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services">
+    <div class="container">
+      <div class="services-header">
+        <h2>Customize your<br>pet's perfect day</h2>
+        <p>Need something special? Pick and choose from our a la carte services to create a grooming experience tailored just for your pet.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="8" r="5"/>
+              <path d="M3 21v-2a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v2"/>
+            </svg>
+          </div>
+          <h4>Blueberry Facial <span>$15</span></h4>
+          <p>A gentle scrub designed to brighten, soothe, and refresh your pet's face, getting rid of tear stains.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h4>Pawdicure Plus <span>$20</span></h4>
+          <p>A luxurious paw treatment with a nail trim, gentle filing, and a soothing paw massage for ultimate comfort.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </div>
+          <h4>Teeth Brushing <span>$10</span></h4>
+          <p>Freshens your pet's breath and maintains oral health with a thorough, easy, clean and gentle cleaning.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+            </svg>
+          </div>
+          <h4>De-Shedding <span>$35</span></h4>
+          <p>Minimizes loose fur and reduces shedding with a deep brushcut and specialized de-shedding tools.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h4>Fur Conditioning <span>$18</span></h4>
+          <p>Hydrates, softens, and adds extra shine. Treat your pet's coat with a nourishing deep conditioning treatment.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 12l2 2 4-4"/>
+              <circle cx="12" cy="12" r="10"/>
+            </svg>
+          </div>
+          <h4>Ear Cleaning <span>$8</span></h4>
+          <p>Gently and thoroughly removes dirt and debris to keep your pet's ears clean, fresh, and irritation free.</p>
+        </div>
+      </div>
+      <a href="#" class="btn btn-primary">Book Appointment</a>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery">
+    <div class="container">
+      <div class="gallery-header">
+        <div class="section-label">Transformations</div>
+        <h2>Smiles, styles,<br>and <em>happy tails</em></h2>
+        <p>Take a peek at some of our recent transformations. From fluffy pups to sleek kitties, every pet leaves looking like a star.</p>
+      </div>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&h=300&fit=crop" alt="Happy Dog">
+        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=300&fit=crop" alt="Groomed Dog">
+        <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?w=400&h=300&fit=crop" alt="Cute Puppy">
+        <img src="https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?w=400&h=300&fit=crop" alt="Poodle">
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section class="reviews">
+    <div class="container">
+      <div class="reviews-header">
+        <div class="section-label">Testimonials</div>
+        <h2>Some of our<br><em>customers love</em></h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <p>"Max has been going to Groomify Salon for years, and they always make him feel special. He always comes home looking amazing and feeling like a superstar. We wouldn't go anywhere else!"</p>
+          <div class="review-author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Laura">
+            <div>
+              <h5>Laura, Max's Owner</h5>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <p>"Groomify Salon is amazing! Maybe came out wagging her tail like never before. So loved how she patience with her pets!"</p>
+          <div class="review-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Megan">
+            <div>
+              <h5>Megan, Buddy's Owner</h5>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <p>"Milo's first grooming was perfect! The team was so sweet, and he came out looking absolutely happy. Can't wait to bring back!"</p>
+          <div class="review-author">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Sophie">
+            <div>
+              <h5>Sophie, Milo's Owner</h5>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <p>"Daisy the princess, and her groomers at Groomify Salon are so gentle with her. She's always excited to go, and I'm grateful for their care!"</p>
+          <div class="review-author">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" alt="Chris">
+            <div>
+              <h5>Chris, Daisy's Owner</h5>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <p>"Snowball looked like a fluffy cloud of perfection after his grooming at Groomify! The staff treats every pet like a Happy Client! Groomify Rocks!"</p>
+          <div class="review-author">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face" alt="David">
+            <div>
+              <h5>David, Snowball's Owner</h5>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <p>"Whiskers actually a nightmare at the groomer... until we found Groomify! Now he comes out feeling handsome, and I'm not stressed. I'm leaving my grumpy boy so happy!"</p>
+          <div class="review-author">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Ethan">
+            <div>
+              <h5>Ethan, Whiskers' Owner</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-container">
+
+     <div>
+			 <a href="#" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+          <line x1="9" y1="9" x2="9.01" y2="9"/>
+          <line x1="15" y1="9" x2="15.01" y2="9"/>
+        </svg>
+        Groomify
+      </a>
+			<p>Built in framer by Justyna</p>
+		 </div>
+
+     
+		 <div>
+			 <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Gallery</a>
+        <a href="#">FAQs</a>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Salon Policies</a>
+      </div>
+		 </div>
+    </div>
+  </footer>
+</body>
+</html>
